@@ -38,7 +38,11 @@ app.get("/keiyo2/create", (req, res) => {
 
 // Create（登録処理）
 app.post("/keiyo2", (req, res) => {
-  const id = station2.length + 1;
+    let maxId = 0;
+  for( let row of station2 ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  const id = maxId + 1;
   const code = req.body.code;
   const name = req.body.name;
   const change = req.body.change;
@@ -70,6 +74,16 @@ app.post("/keiyo2/update/:number", (req, res) => {
   station2[number].change = req.body.change;
   station2[number].distance = Number( req.body.distance );
   console.log( station2 );
+  res.redirect('/keiyo2');
+});
+
+// Delete
+app.get("/keiyo2/delete/:number", (req, res) => {
+  const number = req.params.number;
+  // 存在しない番号のときは何もしない
+  if( station2[ number ] !== undefined ) {
+    station2.splice( number, 1 );
+  }
   res.redirect('/keiyo2');
 });
 
