@@ -1,0 +1,66 @@
+# レポート作業タスクリスト（データ表示Webアプリ開発）
+
+対象システム：LoLチャンピオン／ラーメン屋／カラオケ最高音
+
+- [ ] 全体の構想
+  - [x] 3つのシステムのテーマ決定 :thinking:
+  - [x] 授業例（京葉線）でCRUDの動作確認 :computer:
+  - [ ] リソース名とページ遷移の統一方針の決定（keiyo2の形式に合わせる） :thinking:
+- [ ] 開発者向けドキュメントの作業（システムごとに1つ、計3つ）
+  - [ ] ドキュメントの構成の検討 :thinking:
+  - [ ] LoLチャンピオンシステム
+    - [ ] データ構造の決定 :thinking:
+    - [ ] HTTPメソッドとリソース名の決定
+    - [ ] ページ遷移の検討（削除・編集後に表示するページを含む） :thinking:
+    - [ ] ページ遷移図の作成 :writing_hand:
+    - [ ] 概要 :writing_hand:
+    - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [ ] データ構造 :writing_hand:
+    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [ ] ラーメン屋システム
+    - [ ] データ構造の決定 :thinking:
+    - [ ] HTTPメソッドとリソース名の決定
+    - [ ] ページ遷移の検討（削除・編集後に表示するページを含む） :thinking:
+    - [ ] ページ遷移図の作成 :writing_hand:
+    - [ ] 概要 :writing_hand:
+    - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [ ] データ構造 :writing_hand:
+    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [ ] カラオケ最高音システム
+    - [ ] データ構造の決定 :thinking:
+    - [ ] HTTPメソッドとリソース名の決定
+    - [ ] ページ遷移の検討（削除・編集後に表示するページを含む） :thinking:
+    - [ ] ページ遷移図の作成 :writing_hand:
+    - [ ] 概要 :writing_hand:
+    - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
+    - [ ] データ構造 :writing_hand:
+    - [ ] リソース名ごとの機能の詳細 :writing_hand:
+- [ ] プログラムの作成と動作確認
+  - [ ] LoLチャンピオンシステム（一覧・詳細・追加・削除・編集） :computer:
+  - [ ] ラーメン屋システム（一覧・詳細・追加・削除・編集） :computer:
+  - [ ] カラオケ最高音システム（一覧・詳細・追加・削除・編集） :computer:
+  - [ ] すべてのJSファイルの先頭に `"use strict";` を付ける
+  - [ ] 3システムでリソース名とページ遷移が統一されているか確認（統一できない点は理由を記録） :computer:
+- [ ] 管理者向けドキュメントの作業（1つ）
+  - [ ] インストールから起動までの手順確認 :computer:
+  - [ ] インストール方法 :writing_hand:
+  - [ ] 起動方法 :writing_hand:
+  - [ ] 起動できない場合 :writing_hand:
+  - [ ] 終了方法 :writing_hand:
+  - [ ] 分かっている不具合 :writing_hand:
+- [ ] 利用者向けドキュメントの作業（代表のシステム1つ）
+  - [ ] 代表とするシステムの決定 :thinking:
+  - [ ] 構成の検討 :thinking:
+  - [ ] スクリーンショットの保存と整理 :computer:
+  - [ ] 概要 :writing_hand:
+  - [ ] 使用できる機能 :writing_hand:
+  - [ ] 起動画面 :writing_hand:
+  - [ ] 一覧表示 :writing_hand:
+  - [ ] 詳細表示 :writing_hand:
+  - [ ] データ追加 :writing_hand:
+  - [ ] データ削除 :writing_hand:
+  - [ ] データ編集 :writing_hand:
+- [ ] 提出前の確認
+  - [ ] GitHubのリポジトリURLをレポートに記載
+  - [ ] すべての変更をGitHubに登録（push）
+- [ ] 提出 :tada:
