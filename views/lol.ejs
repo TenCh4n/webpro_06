@@ -7,14 +7,17 @@
 <body>
   <h2>LoL チャンピオンと適正レーン</h2>
   <table border="1">
-    <tr><th>ID</th><th>チャンピオン</th><th>適正レーン</th><th>タイプ</th></tr>
+    <tr><th>ID</th><th>チャンピオン</th><th>適正レーン</th><th>タイプ</th><th>削除</th></tr>
+    <% let number = 0 %>
     <% for( let row of data ) { %>
       <tr><td><%= row.id %></td>
-      <td><%= row.name %></td>
+      <td><a href="/lol/<%= number %>"><%= row.name %></a></td>
       <td><%= row.lane %></td>
-      <td><%= row.type %></td></tr>
+      <td><%= row.type %></td>
+      <td><a href="/lol/delete/<%= number %>">削除</a></td></tr>
+      <% number += 1 %>
     <% } %>
   </table>
-    <a href="/public/lol_add.html">チャンピオンを追加する</a>
+  <a href="/lol/create">追加</a>
 </body>
 </html>
