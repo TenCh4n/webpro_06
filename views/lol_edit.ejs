@@ -11,14 +11,7 @@
       <tr><th>項目</th><th>データ</th></tr>
       <tr><td>ID</td><td><%= data.id %></td></tr>
       <tr><td>チャンピオン</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
-      <tr><td>適正レーン</td><td>
-        <select name="lane">
-          <% let lanes = ["トップ", "ジャングル", "ミッド", "ボット", "サポート"] %>
-          <% for( let l of lanes ) { %>
-            <option value="<%= l %>" <% if( l === data.lane ) { %>selected<% } %>><%= l %></option>
-          <% } %>
-        </select>
-      </td></tr>
+      <tr><td>適正レーン</td><td><input type="text" name="lane" value="<%= data.lane %>" required></td></tr>
       <tr><td>タイプ</td><td><input type="text" name="type" value="<%= data.type %>" required></td></tr>
     </table>
     <input type="submit" value="登録">

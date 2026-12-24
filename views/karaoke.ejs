@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>カラオケ最高音 一覧</title>
+</head>
+<body>
+  <h2>カラオケ最高音の一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>曲名</th><th>最高音</th><th>削除</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.id %></td>
+      <td><a href="/karaoke/<%= number %>"><%= row.title %></a></td>
+      <td><%= row.highest %></td>
+      <td><a href="/karaoke/delete/<%= number %>">削除</a></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/karaoke/create">追加</a>
+</body>
+</html>

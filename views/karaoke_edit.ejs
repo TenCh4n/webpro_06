@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/karaoke/update/<%= id %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>曲名</td><td><input type="text" name="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>最高音</td><td><input type="text" name="highest" value="<%= data.highest %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/karaoke">一覧に戻る</a>
+</body>
+</html>

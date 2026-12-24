@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>楽曲の新規登録</title>
+</head>
+<body>
+  <h2>楽曲の新規登録</h2>
+  <form action="/karaoke" method="POST">
+    <label for="title">曲名</label>
+    <input type="text" name="title" id="title" required><br>
+
+    <label for="highest">最高音</label>
+    <input type="text" name="highest" id="highest" required><br>
+
+    <input type="submit" value="登録">
+  </form>
+  <a href="/karaoke">一覧に戻る</a>
+</body>
+</html>

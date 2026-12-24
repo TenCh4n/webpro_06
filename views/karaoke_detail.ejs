@@ -1,0 +1,19 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>曲名</td><td><%= data.title %></td></tr>
+    <tr><td>最高音</td><td><%= data.highest %></td></tr>
+  </table>
+  <a href="/karaoke/edit/<%= id %>">編集</a>
+  <a href="/karaoke/delete/<%= id %>">削除</a>
+  <a href="/karaoke">一覧に戻る</a>
+</body>
+</html>
