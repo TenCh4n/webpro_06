@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>チャンピオンの新規登録</title>
+</head>
+<body>
+  <h2>チャンピオンの新規登録</h2>
+  <form action="/lol" method="POST">
+    <label for="name">チャンピオン</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="lane">適正レーン</label>
+    <select name="lane" id="lane">
+      <option value="トップ">トップ</option>
+      <option value="ジャングル">ジャングル</option>
+      <option value="ミッド">ミッド</option>
+      <option value="ボット">ボット</option>
+      <option value="サポート">サポート</option>
+    </select><br>
+
+    <label for="type">タイプ</label>
+    <input type="text" name="type" id="type" required><br>
+
+    <input type="submit" value="登録">
+  </form>
+  <a href="/lol">一覧に戻る</a>
+</body>
+</html>

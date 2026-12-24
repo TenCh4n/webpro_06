@@ -40,6 +40,25 @@ app.get("/lol", (req, res) => {
   res.render('lol', { data: lol });
 });
 
+// Create（入力フォームへ）
+app.get("/lol/create", (req, res) => {
+  res.redirect('/public/lol_new.html');
+});
+
+// Create（登録処理）
+app.post("/lol", (req, res) => {
+  let maxId = 0;
+  for( let row of lol ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  const id = maxId + 1;
+  const name = req.body.name;
+  const lane = req.body.lane;
+  const type = req.body.type;
+  lol.push( { id: id, name: name, lane: lane, type: type } );
+  res.redirect('/lol');
+});
+
 // 詳細
 app.get("/lol/:number", (req, res) => {
   const number = Number( req.params.number );
@@ -49,6 +68,40 @@ app.get("/lol/:number", (req, res) => {
     return;
   }
   res.render('lol_detail', { id: number, data: detail });
+});
+
+// Update（編集フォーム）
+app.get("/lol/edit/:number", (req, res) => {
+  const number = Number( req.params.number );
+  const detail = lol[ number ];
+  if( detail === undefined ) {
+    res.redirect('/lol');
+    return;
+  }
+  res.render('lol_edit', { id: number, data: detail });
+});
+
+// Update（更新処理）
+app.post("/lol/update/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( lol[ number ] === undefined ) {
+    res.redirect('/lol');
+    return;
+  }
+  lol[ number ].name = req.body.name;
+  lol[ number ].lane = req.body.lane;
+  lol[ number ].type = req.body.type;
+  res.redirect('/lol');
+});
+
+// Delete
+app.get("/lol/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  // 存在しない番号のときは何もしない
+  if( lol[ number ] !== undefined ) {
+    lol.splice( number, 1 );
+  }
+  res.redirect('/lol');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
