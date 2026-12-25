@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ラーメン屋の新規登録</title>
+</head>
+<body>
+  <h2>ラーメン屋の新規登録</h2>
+  <form action="/ramen" method="POST">
+    <label for="name">店名</label>
+    <input type="text" name="name" id="name" required><br>
+
+    <label for="address">所在地</label>
+    <input type="text" name="address" id="address" required><br>
+
+    <label for="recommend">おすすめのラーメン</label>
+    <input type="text" name="recommend" id="recommend" required><br>
+
+    <label for="price">価格（円）</label>
+    <input type="number" name="price" id="price" required><br>
+
+    <input type="submit" value="登録">
+  </form>
+  <a href="/ramen">一覧に戻る</a>
+</body>
+</html>

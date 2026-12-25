@@ -37,8 +37,14 @@ let lol = [
   { id:25, name:"ソナ", lane:"サポート", type:"サポート" },
 ];
 
-// ラーメン屋システム（データが決まったら記入する）
-let ramen = [];
+// ラーメン屋システム
+let ramen = [
+  { id:1, name:"ラーメン魁力屋", address:"鷺沼", recommend:"京都背脂醤油全部のせラーメン", price:1050 },
+  { id:2, name:"九十九ラーメン", address:"津田沼", recommend:"豚骨ラーメン", price:880 },
+  { id:3, name:"栄昇らーめん匠", address:"津田沼", recommend:"魚介豚骨らーめん", price:950 },
+  { id:4, name:"福ちゃん", address:"浜松", recommend:"正油らーめん", price:800 },
+  { id:5, name:"ラーメン三太", address:"浜松", recommend:"醤油ラーメン", price:880 },
+];
 
 // カラオケ最高音システム
 let karaoke = [
@@ -164,6 +170,64 @@ app.get("/karaoke/delete/:number", (req, res) => {
   const number = req.params.number;
   karaoke.splice( number, 1 );
   res.redirect('/karaoke');
+});
+
+// ===== ラーメン屋システム =====
+
+// 一覧
+app.get("/ramen", (req, res) => {
+  res.render('ramen', { data: ramen });
+});
+
+// Create（入力フォームへ）
+app.get("/ramen/create", (req, res) => {
+  res.redirect('/public/ramen_new.html');
+});
+
+// Create（登録処理）
+app.post("/ramen", (req, res) => {
+  let maxId = 0;
+  for( let row of ramen ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  const id = maxId + 1;
+  const name = req.body.name;
+  const address = req.body.address;
+  const recommend = req.body.recommend;
+  const price = Number( req.body.price );
+  ramen.push( { id: id, name: name, address: address, recommend: recommend, price: price } );
+  res.redirect('/ramen');
+});
+
+// 詳細
+app.get("/ramen/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ramen[ number ];
+  res.render('ramen_detail', { id: number, data: detail });
+});
+
+// Update（編集フォーム）
+app.get("/ramen/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = ramen[ number ];
+  res.render('ramen_edit', { id: number, data: detail });
+});
+
+// Update（更新処理）
+app.post("/ramen/update/:number", (req, res) => {
+  const number = req.params.number;
+  ramen[ number ].name = req.body.name;
+  ramen[ number ].address = req.body.address;
+  ramen[ number ].recommend = req.body.recommend;
+  ramen[ number ].price = Number( req.body.price );
+  res.redirect('/ramen');
+});
+
+// Delete
+app.get("/ramen/delete/:number", (req, res) => {
+  const number = req.params.number;
+  ramen.splice( number, 1 );
+  res.redirect('/ramen');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
